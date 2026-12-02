@@ -30,15 +30,30 @@ final class CurlTransport implements HttpTransportInterface
     /** The longest time to open the connection. */
     public const CONNECT_TIMEOUT = 10;
 
+    /** Whether PHP's curl extension can be used. */
+    private readonly bool $curlAvailable;
+
+    /**
+     * Checks for the curl extension (the PrestaShop validator requires curl_* behind such a check); a test may say it
+     * is missing.
+     */
+    public function __construct(?bool $curlAvailable = null)
+    {
+        $this->curlAvailable = $curlAvailable ?? function_exists('curl_init');
+    }
+
     /**
      * Posts the body and returns status, headers and body.
      *
      * @param array<string, string> $headers
      *
-     * @throws ClaudeApiException (NETWORK) when no answer came
+     * @throws ClaudeApiException (NETWORK) when no answer came or curl is missing
      */
     public function post(string $url, array $headers, string $body, int $timeoutSeconds): HttpResponse
     {
+        if (!$this->curlAvailable) {
+            throw ClaudeApiException::because('Claude could not be reached: the PHP extension curl is not available.', ClaudeApiException::NETWORK);
+        }
         $lines = [];
         foreach ($headers as $name => $value) {
             $lines[] = $name . ': ' . $value;

@@ -83,6 +83,15 @@ final class CurlTransportTest extends TestCase
         self::assertSame(529, $response->status);
     }
 
+    public function testWithoutCurlNothingIsSent(): void
+    {
+        $this->expectException(ClaudeApiException::class);
+        $this->expectExceptionCode(ClaudeApiException::NETWORK);
+        $this->expectExceptionMessage('curl is not available');
+
+        (new CurlTransport(false))->post(self::$url . '/', [], '{}', 5);
+    }
+
     public function testNoServerIsANetworkError(): void
     {
         try {
