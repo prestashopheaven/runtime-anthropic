@@ -1,0 +1,49 @@
+{
+    "name": "prestashopheaven/runtime-anthropic",
+    "description": "A small client for the Claude Messages API over PHP's curl: request builder with structured outputs and effort, response parser (stop reasons, refusals, cut-off answers, usage), error classes with retry-after, and API keys masked in every message.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "George van Engers",
+            "email": "vanengers@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "PrestaShopHeaven\\Runtime\\Anthropic\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PrestaShopHeaven\\Runtime\\Anthropic\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "prestashopheaven": {
+            "kind": "runtime",
+            "use-when": "A module asks Claude (Anthropic Messages API) something from PHP: transcreation, classification, extraction or a JSON answer that must follow a schema, and needs clear errors (invalid key, no credit, rate limited with retry-after, overloaded, refused, cut off) without an SDK or Composer dependency.",
+            "keywords": [
+                "anthropic",
+                "claude",
+                "ai",
+                "llm",
+                "messages-api",
+                "structured-outputs",
+                "json-schema",
+                "curl",
+                "external-api",
+                "retry-after"
+            ]
+        }
+    }
+}
