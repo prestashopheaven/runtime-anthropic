@@ -58,7 +58,7 @@ final class CurlTransport implements HttpTransportInterface
             CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use (&$responseHeaders): int {
                 $parts = explode(':', $line, 2);
                 if (count($parts) === 2) {
-                    $responseHeaders[strtolower(trim($parts[0]))] = trim($parts[1]);
+                    $responseHeaders[strtolower(trim($parts[0], " \t\n\r\0\x0B"))] = trim($parts[1], " \t\n\r\0\x0B");
                 }
 
                 return strlen($line);

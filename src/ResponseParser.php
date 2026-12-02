@@ -61,7 +61,7 @@ final class ResponseParser
                 $text .= $block['text'];
             }
         }
-        if (trim($text) === '') {
+        if (trim($text, " \t\n\r\0\x0B") === '') {
             throw ClaudeApiException::because('The answer holds no text.', ClaudeApiException::INVALID_RESPONSE);
         }
         $usage = is_array($data['usage'] ?? null) ? $data['usage'] : [];
